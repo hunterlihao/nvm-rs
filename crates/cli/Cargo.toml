@@ -1,0 +1,17 @@
+[package]
+name = "nvm-rs"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "nvm-rs 命令行：Node.js 版本管理器（Rust 重构版）"
+
+[[bin]]
+name = "nvm-rs"
+path = "src/main.rs"
+
+[dependencies]
+nvm-rs-shared = { workspace = true }
+nvm-rs-core = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

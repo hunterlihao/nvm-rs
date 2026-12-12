@@ -1,0 +1,13 @@
+[package]
+name = "nvm-rs-shim-proxy"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "nvm-rs 的包管理器与全局命令包装程序"
+
+[[bin]]
+name = "proxy"
+path = "src/main.rs"
+
+[dependencies]
+nvm-rs-shared = { workspace = true }

@@ -1,0 +1,14 @@
+[package]
+name = "nvm-rs-shared"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "nvm-rs 共享基础库：配置、版本解析、注册表、链接与信任校验"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+semver = { workspace = true }
+winreg = { workspace = true }
+windows-sys = { workspace = true }
+sha2 = { workspace = true }

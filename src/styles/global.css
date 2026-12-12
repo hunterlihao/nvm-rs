@@ -1,0 +1,370 @@
+:root {
+  --app-nav-width: 148px;
+}
+
+/* 卡片内边距略小于默认值，窄窗口下表格有更多空间 */
+.el-card {
+  --el-card-padding: 16px;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--el-text-color-primary);
+  background-color: var(--el-bg-color-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 主框架 */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app-header {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 20px 8px;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+  background: var(--el-bg-color);
+}
+
+.app-header__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.app-header__row--info {
+  font-size: 12px;
+  color: var(--el-text-color-secondary);
+}
+
+.app-path {
+  max-width: 100%;
+  font-size: 12px;
+  color: var(--el-text-color-regular);
+}
+
+.app-path .el-icon {
+  margin-right: 4px;
+}
+
+.app-header__group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.app-header__label {
+  color: var(--el-text-color-regular);
+}
+
+.app-header__actions {
+  margin-left: auto;
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.app-nav {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: var(--app-nav-width);
+  padding: 8px;
+  border-right: 1px solid var(--el-border-color-lighter);
+  background: var(--el-bg-color);
+  overflow-y: auto;
+}
+
+.app-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--el-text-color-regular);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-nav__item:hover {
+  background: var(--el-fill-color-light);
+}
+
+.app-nav__item:focus-visible {
+  outline: 2px solid var(--el-color-primary);
+  outline-offset: -2px;
+}
+
+.app-nav__item.is-active {
+  color: var(--el-color-primary);
+  background: var(--el-color-primary-light-9);
+  font-weight: 600;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 16px 28px;
+  overflow-y: auto;
+}
+
+.app-main::-webkit-scrollbar {
+  width: 10px;
+}
+
+.app-main::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  background: var(--el-border-color-darker);
+}
+
+.app-main::-webkit-scrollbar-thumb:hover {
+  background: var(--el-text-color-secondary);
+}
+
+.app-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 任务进度条：位于顶栏下方，内容区之外，不随内容滚动 */
+.app-banner {
+  flex: none;
+  padding: 8px 20px 0;
+}
+
+.task-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--el-color-primary-light-7);
+  border-radius: 6px;
+  background: var(--el-color-primary-light-9);
+}
+
+.task-banner__progress {
+  flex: none;
+  width: 260px;
+}
+
+.task-banner__text {
+  min-width: 0;
+  color: var(--el-text-color-regular);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 页面与卡片的通用布局 */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.card__title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.card__header .toolbar {
+  justify-content: flex-start;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.toolbar__search {
+  width: 240px;
+}
+
+.toolbar__grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.pagination-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.muted {
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+}
+
+.mono {
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+
+/* 路径过长时省略开头、保住末尾的目录名：方向设为从右到左后，省略号会出现在左侧 */
+.ellipsis-start {
+  display: block;
+  direction: rtl;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inline-gap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 表格：行高适中；单元格左右留白比默认值小一些，窄窗口下也能放下全部列 */
+.el-table .el-table__cell {
+  padding: 10px 0;
+}
+
+.el-table .cell {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-actions .el-button + .el-button {
+  margin-left: 0;
+}
+
+/* 默认版本所在行的高亮 */
+.el-table .default-row {
+  --el-table-tr-bg-color: var(--el-color-primary-light-9);
+}
+
+/* 首次运行向导 */
+.wizard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wizard__form {
+  margin-top: 4px;
+}
+
+.mode-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+.mode-group .el-radio {
+  height: auto;
+  margin-right: 0;
+  align-items: center;
+}
+
+.mode-radio__label {
+  display: block;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.mode-radio__desc {
+  display: block;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.root-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+/* 检查更新弹窗 */
+.upgrade-dialog p {
+  margin: 0 0 10px;
+  word-break: break-all;
+}
+
+.upgrade-dialog p:last-child {
+  margin-bottom: 0;
+}
+
+.upgrade-dialog__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 运行日志 */
+.log-view {
+  min-height: 240px;
+  margin: 0;
+  padding: 12px 16px;
+  max-height: 100%;
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--el-text-color-regular);
+}
+
+.log-view--empty {
+  color: var(--el-text-color-placeholder);
+}
+
+/* 环境诊断中的描述列表 */
+.report-group {
+  margin-top: 16px;
+}
+
+.report-group .el-descriptions__label {
+  width: 180px;
+  color: var(--el-text-color-regular);
+}

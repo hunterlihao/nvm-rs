@@ -1,0 +1,13 @@
+[package]
+name = "nvm-rs-shim-node"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "nvm-rs 的 node 包装程序"
+
+[[bin]]
+name = "node"
+path = "src/main.rs"
+
+[dependencies]
+nvm-rs-shared = { workspace = true }

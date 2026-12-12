@@ -1,0 +1,9 @@
+/target/
+/dist/
+/dist-portable/
+node_modules/
+/src-tauri/target/
+/src-tauri/gen/
+*.log
+.DS_Store
+*.zip

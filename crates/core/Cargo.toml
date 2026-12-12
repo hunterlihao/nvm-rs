@@ -1,0 +1,19 @@
+[package]
+name = "nvm-rs-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "nvm-rs 核心库：下载、安装、缓存、运行模式、系统联动、诊断"
+
+[dependencies]
+nvm-rs-shared = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+semver = { workspace = true }
+chrono = { workspace = true }
+sha2 = { workspace = true }
+zip = { workspace = true }
+sevenz-rust2 = { workspace = true }
+ureq = { workspace = true }
+winreg = { workspace = true }
+windows-sys = { workspace = true }
